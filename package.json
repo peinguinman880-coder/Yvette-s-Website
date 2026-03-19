@@ -1,0 +1,14 @@
+{
+  "name": "resonance-anniversary-site-v13-flute-fix",
+  "version": "13.0.0",
+  "private": true,
+  "description": "Anniversary website with Anniversary website with fixed garden, lush pets, and a love flute",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

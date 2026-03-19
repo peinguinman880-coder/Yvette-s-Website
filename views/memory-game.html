@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resonance — Memory Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head><body>
+<div class="petals"></div><div class="sparkles"></div>
+<header class="topbar"><div class="site-shell"><div class="topbar-inner glass"><a class="brand" href="/resonance">R E S O N A N C E</a><nav class="navlinks"><a class="pill" href="/">Landing</a><a class="pill" href="/resonance">Home</a><a class="pill" href="/timeline">Timeline</a><a class="pill" href="/dreamworld">Dreamworld</a><a class="pill" href="/pet-cafe">Bunny & Cat</a><a class="pill" href="/garden">Garden</a><a class="pill" href="/flute-garden">Flute</a><a class="pill" href="/time-capsule">Time Capsule</a><a class="pill" href="/future">Future</a><a class="pill" href="/memory-game">Memory Game</a></nav></div></div></header>
+<main class="site-shell">
+<section class="section reveal visible"><div class="kicker">little arcade</div><h1 class="section-title">Match our memories.</h1><p class="section-copy">A cleaner version of the anniversary mini-game, now with a softer finish when you win.</p></section>
+<section class="section reveal visible">
+  <article class="glass memory-game-shell">
+    <div class="memory-game-toolbar">
+      <div><div class="kicker">scoreboard</div><h2 class="memory-game-title">Memory Match</h2></div>
+      <div class="memory-game-stats"><span id="memoryMoves">Moves: 0</span><span id="memoryPairs">Pairs: 0 / 6</span><button class="btn btn-secondary" id="memoryReset">Shuffle again</button></div>
+    </div>
+    <div class="memory-win-banner" id="memoryWinBanner" hidden>You found every pair. Happy anniversary. ❤</div>
+    <div class="memory-game-grid" id="memoryGame"></div>
+  </article>
+</section>
+</main><script src="/public/js/app.js?v=13"></script></body></html>

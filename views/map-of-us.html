@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance — Bay Area Map of Us</title>
+  <meta name="description" content="A Bay Area focused map chapter for our anniversary site." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head>
+<body>
+  <div class="petals"></div>
+  <div class="sparkles"></div>
+  <header class="topbar">
+    <div class="site-shell">
+      <div class="topbar-inner glass">
+        <a class="brand" href="/resonance">R E S O N A N C E</a>
+        <nav class="navlinks"><a class="pill" href="/">Landing</a><a class="pill" href="/resonance">Home</a><a class="pill" href="/timeline">Timeline</a><a class="pill" href="/dreamworld">Dreamworld</a><a class="pill" href="/pet-cafe">Bunny & Cat</a><a class="pill" href="/garden">Garden</a><a class="pill" href="/flute-garden">Flute</a><a class="pill" href="/time-capsule">Time Capsule</a><a class="pill" href="/future">Future</a><a class="pill" href="/memory-game">Memory Game</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="section reveal visible">
+      <div class="grid-2 map-hero-grid">
+        <article class="glass map-hero-copy">
+          <div class="kicker">version 10 · our bay area chapter</div>
+          <h1 class="section-title">A Bay Area map, centered on the San Jose side of our story.</h1>
+          <p class="section-copy">I made this version more personal by turning the map into a soft scrapbook of places around the Bay, especially the San Jose area. The bunny markers hop between memories, and the glowing route line makes it feel like our own little journey map.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#ourMap">Open our map</a>
+            <a class="btn btn-secondary" href="/choose-me">Open the choose me page</a>
+          </div>
+        </article>
+        <article class="glass map-preview-card">
+          <img src="/public/photos/sushi-date.jpg" alt="A memory from one of our dates" />
+          <p class="map-preview-note">A version of the relationship-map idea, but grounded in our own places instead of a generic app demo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal visible" id="ourMap">
+      <div class="kicker">the route</div>
+      <h2 class="section-title">Click a bunny marker and let the map change the memory.</h2>
+      <div class="map-of-us-layout">
+        <article class="glass map-board">
+          <div class="bay-map-board">
+            <div class="bay-water"></div>
+            <svg class="route-svg" viewBox="0 0 1000 700" aria-hidden="true">
+              <path class="route-path" d="M250,520 C330,450 410,410 490,380 S650,290 770,180" />
+            </svg>
+            <div class="bay-label bay-label-sf">San Francisco</div>
+            <div class="bay-label bay-label-oak">East Bay</div>
+            <div class="bay-label bay-label-sj">San Jose</div>
+
+            <button class="map-pin bunny-pin pin-east" data-title="First spark" data-copy="The side of the Bay where the story started feeling real. It still feels a little unreal that I get to call this ours." data-photo="/public/photos/facetime-night.jpg">🐇</button>
+            <button class="map-pin bunny-pin pin-sushi" data-title="San Jose sushi date" data-copy="A San Jose memory that had the exact energy I wanted this page to keep: warm lights, easy conversation, and your peace sign making the whole night look iconic." data-photo="/public/photos/sushi-date.jpg">🐇</button>
+            <button class="map-pin bunny-pin pin-future" data-title="South Bay future route" data-copy="This one is for all the future afternoons, little drives, soft detours, and random places that become special just because we were there." data-photo="/public/photos/cinna-car.jpg">🐇</button>
+          </div>
+        </article>
+        <article class="glass map-story-card" id="mapStoryCard">
+          <img id="mapStoryPhoto" src="/public/photos/sushi-date.jpg" alt="Selected memory" />
+          <div class="map-story-copy">
+            <div class="kicker">selected memory</div>
+            <h3 id="mapStoryTitle">San Jose sushi date</h3>
+            <p id="mapStoryText">A San Jose memory that had the exact energy I wanted this page to keep: warm lights, easy conversation, and your peace sign making the whole night look iconic.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal visible">
+      <div class="grid-3 map-feature-grid">
+        <article class="glass dream-card">
+          <div class="feature-emoji">🌸</div>
+          <h3>Pastel journey map</h3>
+          <p>The map is softer now, with route lines and a more scrapbook-like Bay Area layout instead of a generic product screenshot.</p>
+        </article>
+        <article class="glass dream-card">
+          <div class="feature-emoji">🐇</div>
+          <h3>Bunny markers</h3>
+          <p>Because she likes bunnies, every location marker became a tiny hopping bunny instead of a plain pin.</p>
+        </article>
+        <article class="glass dream-card">
+          <div class="feature-emoji">💌</div>
+          <h3>Choose me page</h3>
+          <p>I also folded in the other uploaded project as a playful in-site page instead of leaving it as a separate mini app.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="/public/js/app.js?v=13"></script>
+</body>
+</html>

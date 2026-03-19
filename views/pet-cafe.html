@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resonance — Bunny & Cat Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head><body>
+<div class="petals"></div><div class="sparkles"></div>
+<header class="topbar"><div class="site-shell"><div class="topbar-inner glass"><a class="brand" href="/resonance">R E S O N A N C E</a><nav class="navlinks"><a class="pill" href="/">Landing</a><a class="pill" href="/resonance">Home</a><a class="pill" href="/timeline">Timeline</a><a class="pill" href="/dreamworld">Dreamworld</a><a class="pill" href="/pet-cafe">Bunny & Cat</a><a class="pill" href="/garden">Garden</a><a class="pill" href="/flute-garden">Flute</a><a class="pill" href="/time-capsule">Time Capsule</a><a class="pill" href="/future">Future</a><a class="pill" href="/memory-game">Memory Game</a></nav></div></div></header>
+<main class="site-shell">
+  <section class="section reveal visible">
+    <div class="kicker">digital pets</div>
+    <h1 class="section-title">A lush bunny and cat garden.</h1>
+    <p class="section-copy">I turned their little page into more of a tiny Neopets-style garden. Now they have trees, bushes, a pond, flower patches, and more little ways to be fed and taken care of.</p>
+    <article class="glass" style="margin-top:22px;">
+      <img src="/public/photos/bunny-cat-collage.png" alt="Bunny and cat collage with cozy indoor and outdoor scenes" style="width:100%; border-radius:24px; display:block;" />
+      <p class="section-copy" style="margin-top:12px;">A little bunny-and-cat collage chapter: spotted ears, green eyes, and soft weather moods all in one strip.</p>
+    </article>
+  </section>
+
+  <section class="section reveal visible">
+    <div class="glass pet-cafe-shell pet-cafe-shell-plus">
+      <div class="pet-cafe-top pet-cafe-grid-plus">
+        <article class="glass pet-info-card">
+          <div class="kicker">treat station</div>
+          <h2 class="small-title">Feed, care, and decorate</h2>
+          <p class="section-copy">Pick an item and tap one of them. The bunny and cat have hunger, energy, and tiny care points that change over time like a soft Neopets garden.</p>
+          <div class="treat-row treat-row-extended">
+            <button class="treat-btn is-active" data-action="carrot">🥕 Carrot</button>
+            <button class="treat-btn" data-action="berry">🫐 Berry</button>
+            <button class="treat-btn" data-action="fish">🐟 Fish</button>
+            <button class="treat-btn" data-action="cookie">🍪 Cookie</button>
+            <button class="treat-btn" data-action="brush">🪮 Brush</button>
+            <button class="treat-btn" data-action="toy">🧸 Toy</button>
+            <button class="treat-btn" data-action="music">🎵 Song</button>
+            <button class="treat-btn" data-action="flower">🌼 Flower crown</button>
+          </div>
+          <div class="pet-stats pet-stats-grid">
+            <div class="stat-pill" id="bunnyMood">Bunny mood: 0</div>
+            <div class="stat-pill" id="catMood">Cat mood: 0</div>
+            <div class="stat-pill" id="bunnyEnergy">Bunny hunger: 5</div>
+            <div class="stat-pill" id="catEnergy">Cat hunger: 5</div>
+            <div class="stat-pill" id="friendshipScore">Garden care: 0</div>
+            <div class="stat-pill" id="treatLog">Last action: none yet</div>
+          </div>
+        </article>
+        <article class="glass pet-note-card pet-note-card-plus">
+          <div class="kicker">little missions</div>
+          <div class="mini-quests">
+            <div class="quest-item" id="questOne">Feed both pets once</div>
+            <div class="quest-item" id="questTwo">Give one flower crown</div>
+            <div class="quest-item" id="questThree">Get the friendship garden to 12</div>
+          </div>
+          <div class="quote-card" id="petStory">The bunny is obviously the softer chaotic one. The cat acts cooler, but still wants attention immediately.</div>
+        </article>
+      </div>
+
+      <div class="pet-world glass pet-world-lush" id="petWorld">
+        <div class="pet-tree pet-tree-a"></div><div class="pet-tree pet-tree-b"></div>
+        <div class="pet-world-sun"></div>
+        <div class="pet-world-cloud pet-world-cloud-a"></div>
+        <div class="pet-world-cloud pet-world-cloud-b"></div>
+        <div class="pet-hill pet-hill-a"></div>
+        <div class="pet-hill pet-hill-b"></div>
+        <div class="pet-bush pet-bush-a"></div>
+        <div class="pet-bush pet-bush-b"></div>
+        <div class="pet-bush pet-bush-c"></div>
+        <div class="pet-flower-patch pet-flower-patch-a"></div>
+        <div class="pet-flower-patch pet-flower-patch-b"></div>
+        <div class="pet-pond"></div>
+        <div class="pet-bridge"></div>
+        <div class="pet-ground"></div>
+        <div class="weather-toggle-wrap"><button class="btn btn-secondary weather-toggle" id="weatherToggle" type="button">Switch to moonlight</button></div>
+        <button class="pet-character pet-bunny roaming" id="bunnyPet" type="button" aria-label="Interact with the bunny">
+          <span class="pet-body">🐇</span>
+          <span class="pet-name">Bunny</span>
+          <span class="pet-hearts"></span>
+          <span class="pet-accessory" id="bunnyAccessory"></span>
+        </button>
+        <button class="pet-character pet-cat roaming" id="catPet" type="button" aria-label="Interact with the cat">
+          <span class="pet-body">🐈</span>
+          <span class="pet-name">Cat</span>
+          <span class="pet-hearts"></span>
+          <span class="pet-accessory" id="catAccessory"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/public/js/app.js?v=13"></script>
+<script>
+(() => {
+  const world = document.getElementById('petWorld');
+  const bunny = document.getElementById('bunnyPet');
+  const cat = document.getElementById('catPet');
+  const weatherToggle = document.getElementById('weatherToggle');
+  const treatButtons = document.querySelectorAll('.treat-btn');
+  if (!world || !bunny || !cat) return;
+
+  const ui = {
+    bunnyMood: document.getElementById('bunnyMood'),
+    catMood: document.getElementById('catMood'),
+    bunnyEnergy: document.getElementById('bunnyEnergy'),
+    catEnergy: document.getElementById('catEnergy'),
+    friendshipScore: document.getElementById('friendshipScore'),
+    treatLog: document.getElementById('treatLog'),
+    questOne: document.getElementById('questOne'),
+    questTwo: document.getElementById('questTwo'),
+    questThree: document.getElementById('questThree'),
+    petStory: document.getElementById('petStory'),
+    bunnyAccessory: document.getElementById('bunnyAccessory'),
+    catAccessory: document.getElementById('catAccessory')
+  };
+
+  const state = {
+    selected: 'carrot',
+    careScore: 0,
+    fedBunny: false,
+    fedCat: false,
+    crownGiven: false,
+    moonlight: false,
+    tick: 0,
+    bunnyBaseY: null,
+    catBaseY: null,
+    bunny: { mood: 0, hunger: 5, care: 5 },
+    cat: { mood: 0, hunger: 5, care: 5 }
+  };
+
+  const actions = {
+    carrot: { emoji: '🥕', mood: 2, hunger: 2, care: 1, text: 'got a carrot' },
+    berry: { emoji: '🫐', mood: 2, hunger: 2, care: 1, text: 'got berries' },
+    fish: { emoji: '🐟', mood: 3, hunger: 2, care: 1, text: 'got a fish treat' },
+    cookie: { emoji: '🍪', mood: 1, hunger: 1, care: 0, text: 'got a cookie' },
+    brush: { emoji: '✨', mood: 1, hunger: 0, care: 2, text: 'got brushed' },
+    toy: { emoji: '🧸', mood: 3, hunger: -1, care: 1, text: 'played with a toy' },
+    music: { emoji: '🎵', mood: 2, hunger: 0, care: 1, text: 'heard a tiny song' },
+    flower: { emoji: '🌼', mood: 4, hunger: 0, care: 2, text: 'got a flower crown' }
+  };
+
+  treatButtons.forEach((btn) => btn.addEventListener('click', () => {
+    treatButtons.forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    state.selected = btn.dataset.action || 'carrot';
+  }));
+
+  function clampStat(value) { return Math.max(0, Math.min(10, value)); }
+
+  function updateUi() {
+    ui.bunnyMood.textContent = `Bunny mood: ${state.bunny.mood}`;
+    ui.catMood.textContent = `Cat mood: ${state.cat.mood}`;
+    ui.bunnyEnergy.textContent = `Bunny hunger: ${state.bunny.hunger}`;
+    ui.catEnergy.textContent = `Cat hunger: ${state.cat.hunger}`;
+    ui.friendshipScore.textContent = `Garden care: ${state.careScore}`;
+    if (state.fedBunny && state.fedCat) ui.questOne.classList.add('is-done');
+    if (state.crownGiven) ui.questTwo.classList.add('is-done');
+    if (state.friendship >= 12) ui.questThree.classList.add('is-done');
+  }
+
+  function floatThing(target, emoji) {
+    const box = target.getBoundingClientRect();
+    const worldBox = world.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'floating-treat';
+    el.textContent = emoji;
+    el.style.left = `${box.left - worldBox.left + box.width / 2}px`;
+    el.style.top = `${box.top - worldBox.top + 18}px`;
+    world.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+
+  function nudge(target) {
+    const maxX = world.clientWidth - target.offsetWidth - 32;
+
+    // Capture a "ground" line the first time we move each pet
+    if (state.bunnyBaseY === null || state.catBaseY === null) {
+      state.bunnyBaseY = state.bunnyBaseY ?? bunny.offsetTop;
+      state.catBaseY = state.catBaseY ?? cat.offsetTop;
+    }
+
+    const isBunny = target === bunny;
+    const baseY = isBunny ? state.bunnyBaseY : state.catBaseY;
+
+    // Gentle horizontal wander with tiny vertical wobble so they don't fly
+    const wanderX = Math.max(12, Math.random() * maxX);
+    const wobbleY = baseY + (Math.random() * 10 - 5); // -5px to +5px
+
+    target.style.left = `${wanderX}px`;
+    target.style.top = `${wobbleY}px`;
+  }
+
+  function react(target, type) {
+    target.classList.add('is-happy');
+    if (type === 'toy') target.classList.add('is-bouncy');
+    if (type === 'brush') target.classList.add('is-groomed');
+    if (type === 'music') world.classList.add('is-singing');
+    setTimeout(() => {
+      target.classList.remove('is-happy', 'is-bouncy', 'is-groomed');
+      world.classList.remove('is-singing');
+    }, 1400);
+  }
+
+  function setAccessory(target, value) {
+    const slot = target === bunny ? ui.bunnyAccessory : ui.catAccessory;
+    slot.textContent = value;
+  }
+
+  function feed(target) {
+    const key = state.selected;
+    const action = actions[key];
+    const pet = target === bunny ? state.bunny : state.cat;
+
+    pet.mood = clampStat(pet.mood + action.mood);
+    pet.hunger = clampStat(pet.hunger + action.hunger);
+    pet.care = clampStat(pet.care + action.care);
+
+    // Increase global care score when you actually look after them
+    if (action.hunger > 0 || action.care > 0) {
+      state.careScore = clampStat(state.careScore + 1);
+    }
+    if (target === bunny) state.fedBunny = true;
+    if (target === cat) state.fedCat = true;
+    if (key === 'flower') {
+      state.crownGiven = true;
+      setAccessory(target, '🌼');
+    }
+    if (key === 'toy') {
+      const other = target === bunny ? state.cat : state.bunny;
+      other.mood = clampStat(other.mood + 1);
+      state.careScore = clampStat(state.careScore + 1);
+    }
+    if (key === 'music') {
+      state.bunny.mood = clampStat(state.bunny.mood + 1);
+      state.cat.mood = clampStat(state.cat.mood + 1);
+      state.careScore = clampStat(state.careScore + 1);
+    }
+    ui.treatLog.textContent = `Last action: ${target === bunny ? 'bunny' : 'cat'} ${action.text}`;
+    ui.petStory.textContent = target === bunny
+      ? 'The bunny looked very pleased and immediately decided that this garden now belongs to her. She will absolutely keep asking for more snacks.'
+      : 'The cat tried to act mysterious for a second and then completely gave in to the attention. Secretly very happy you are checking on them.';
+    floatThing(target, action.emoji);
+    const hearts = target.querySelector('.pet-hearts');
+    hearts.textContent = key === 'toy' ? '★ ★' : '❤ ❤';
+    react(target, key);
+    nudge(target);
+    setTimeout(() => { hearts.textContent = ''; }, 1200);
+    updateUi();
+  }
+
+  bunny.addEventListener('click', () => feed(bunny));
+  cat.addEventListener('click', () => feed(cat));
+  weatherToggle.addEventListener('click', () => {
+    state.moonlight = !state.moonlight;
+    world.classList.toggle('is-moonlight', state.moonlight);
+    weatherToggle.textContent = state.moonlight ? 'Switch to sunshine' : 'Switch to moonlight';
+  });
+
+  // Passive garden "tick" – pets slowly get hungry and need care
+  setInterval(() => {
+    state.tick += 1;
+
+    // They wander around together
+    nudge(bunny);
+    setTimeout(() => nudge(cat), 500);
+
+    // Very light Neopets-style decay
+    state.bunny.hunger = clampStat(state.bunny.hunger - 1);
+    state.cat.hunger = clampStat(state.cat.hunger - 1);
+
+    if (state.tick % 2 === 0) {
+      state.bunny.care = clampStat(state.bunny.care - 1);
+      state.cat.care = clampStat(state.cat.care - 1);
+    }
+
+    // If you ignore them too long, mood dips a little
+    if (state.bunny.hunger <= 2 || state.bunny.care <= 2) {
+      state.bunny.mood = clampStat(state.bunny.mood - 1);
+    }
+    if (state.cat.hunger <= 2 || state.cat.care <= 2) {
+      state.cat.mood = clampStat(state.cat.mood - 1);
+    }
+
+    // Tiny hint text when they are really low
+    if (state.bunny.hunger <= 1 || state.cat.hunger <= 1) {
+      ui.petStory.textContent = 'The garden is a little too quiet. Someone might be waiting very patiently for snacks and brushing.';
+    }
+
+    updateUi();
+  }, 5200);
+
+  // Light 3D tilt for the whole garden
+  world.addEventListener('mousemove', (event) => {
+    const rect = world.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    const rotateX = y * -6;
+    const rotateY = x * 8;
+    world.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  world.addEventListener('mouseleave', () => {
+    world.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+
+  updateUi();
+  nudge(bunny);
+  nudge(cat);
+})();
+</script>
+</body></html>

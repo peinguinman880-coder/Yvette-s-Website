@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance — Choose Me</title>
+  <meta name="description" content="A playful page inspired by the Ask Her Out project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head>
+<body>
+  <div class="petals"></div>
+  <div class="sparkles"></div>
+  <header class="topbar">
+    <div class="site-shell">
+      <div class="topbar-inner glass">
+        <a class="brand" href="/resonance">R E S O N A N C E</a>
+        <nav class="navlinks"><a class="pill" href="/">Landing</a><a class="pill" href="/resonance">Home</a><a class="pill" href="/timeline">Timeline</a><a class="pill" href="/dreamworld">Dreamworld</a><a class="pill" href="/pet-cafe">Bunny & Cat</a><a class="pill" href="/garden">Garden</a><a class="pill" href="/flute-garden">Flute</a><a class="pill" href="/time-capsule">Time Capsule</a><a class="pill" href="/future">Future</a><a class="pill" href="/memory-game">Memory Game</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="section reveal visible">
+      <article class="glass choose-shell">
+        <div class="kicker">inspired by the other github project</div>
+        <h1 class="section-title">Do you know how much I choose you?</h1>
+        <p class="section-copy">I turned that playful mini app into a cleaner in-site page. The answer is obviously yes, but the no button still tries very hard to run away.</p>
+        <div class="choose-grid">
+          <div class="choose-photo-card">
+            <img src="/public/generated/bunny-dreamworld.png" alt="Dreamy bunny style illustration of the couple" />
+          </div>
+          <div class="choose-action-card">
+            <div class="choose-question">Would I choose you again?</div>
+            <div class="choose-buttons">
+              <button class="btn" id="yesChoose">Yes</button>
+              <button class="btn btn-secondary runaway-btn" id="move-random" type="button">No</button>
+            </div>
+            <div class="mini-card choose-message" id="chooseMessage" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="/public/js/app.js?v=13"></script>
+</body>
+</html>

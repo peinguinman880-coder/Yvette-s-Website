@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resonance — Our Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head><body>
+<div class="petals"></div><div class="sparkles"></div>
+<header class="topbar"><div class="site-shell"><div class="topbar-inner glass"><a class="brand" href="/resonance">R E S O N A N C E</a><nav class="navlinks"><a class="pill" href="/">Landing</a><a class="pill" href="/resonance">Home</a><a class="pill" href="/timeline">Timeline</a><a class="pill" href="/dreamworld">Dreamworld</a><a class="pill" href="/pet-cafe">Bunny & Cat</a><a class="pill" href="/garden">Garden</a><a class="pill" href="/flute-garden">Flute</a><a class="pill" href="/time-capsule">Time Capsule</a><a class="pill" href="/future">Future</a><a class="pill" href="/memory-game">Memory Game</a></nav></div></div></header>
+<main class="site-shell">
+  <section class="section reveal visible">
+    <div class="kicker">our little farm</div>
+    <h1 class="section-title">A Stardew-style garden for us.</h1>
+    <p class="section-copy">This page keeps growing over time. Plant something together, water it, and come back later to see what changed. It saves in your browser like a tiny shared field.</p>
+  </section>
+
+  <section class="section reveal visible">
+    <div class="glass garden-shell">
+      <div class="garden-side-panel glass">
+        <div class="kicker">seed basket</div>
+        <h2 class="small-title">Pick what to plant</h2>
+        <div class="seed-row">
+          <button class="treat-btn is-active garden-seed-btn" data-seed="turnip">🌱 Turnip</button>
+          <button class="treat-btn garden-seed-btn" data-seed="strawberry">🍓 Strawberry</button>
+          <button class="treat-btn garden-seed-btn" data-seed="pumpkin">🎃 Pumpkin</button>
+          <button class="treat-btn garden-seed-btn" data-seed="flower">🌷 Flower</button>
+        </div>
+        <div class="garden-stats">
+          <div class="stat-pill" id="gardenDay">Garden day: 1</div>
+          <div class="stat-pill" id="gardenHarvest">Ready to harvest: 0</div>
+          <div class="stat-pill" id="gardenMessage">Choose a plot to begin.</div>
+        </div>
+        <div class="garden-actions">
+          <button class="btn" id="waterAllBtn" type="button">Water all plots</button>
+          <button class="btn btn-secondary" id="harvestBtn" type="button">Harvest ripe crops</button>
+          <button class="btn btn-secondary" id="resetGardenBtn" type="button">Reset garden</button>
+        </div>
+        <div class="quote-card">It felt right to give us a place that changes with time instead of staying frozen. A tiny field is still a kind of love letter.</div>
+      </div>
+
+      <div class="garden-main glass">
+        <div class="garden-tree garden-tree-a"></div><div class="garden-tree garden-tree-b"></div>
+        <div class="garden-sky">
+          <div class="garden-sun"></div>
+          <div class="garden-cloud garden-cloud-a"></div>
+          <div class="garden-cloud garden-cloud-b"></div>
+          <div class="garden-mountains"></div>
+        </div>
+        <div class="garden-grid" id="gardenGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/public/js/app.js?v=13"></script>
+<script>
+(() => {
+  const key = 'resonanceGardenV12';
+  const grid = document.getElementById('gardenGrid');
+  const message = document.getElementById('gardenMessage');
+  const dayLabel = document.getElementById('gardenDay');
+  const harvestLabel = document.getElementById('gardenHarvest');
+  const waterAllBtn = document.getElementById('waterAllBtn');
+  const harvestBtn = document.getElementById('harvestBtn');
+  const resetBtn = document.getElementById('resetGardenBtn');
+  const seedBtns = document.querySelectorAll('.garden-seed-btn');
+  if (!grid) return;
+
+  const seeds = {
+    turnip: { icon: '🌱', ripe: '🥬', minutes: 1 },
+    strawberry: { icon: '🍓', ripe: '🍓', minutes: 2 },
+    pumpkin: { icon: '🎃', ripe: '🎃', minutes: 3 },
+    flower: { icon: '🌷', ripe: '🌸', minutes: 2 }
+  };
+
+  let selected = 'turnip';
+  let state = load();
+
+  function createEmptyPlot() {
+    return { seed: null, plantedAt: null, wateredAt: null, harvested: 0 };
+  }
+
+  function load() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || '');
+      if (parsed && Array.isArray(parsed.plots) && parsed.plots.length === 12) return parsed;
+    } catch (e) {}
+    return { createdAt: Date.now(), plots: Array.from({ length: 12 }, createEmptyPlot), totalHarvests: 0 };
+  }
+
+  function save() { localStorage.setItem(key, JSON.stringify(state)); }
+
+  function minutesSince(ts) {
+    return ts ? Math.floor((Date.now() - ts) / 60000) : 0;
+  }
+
+  function stage(plot) {
+    if (!plot.seed) return 0;
+    const elapsed = minutesSince(plot.plantedAt);
+    const growTime = seeds[plot.seed].minutes;
+    if (elapsed >= growTime) return 3;
+    if (elapsed >= Math.max(1, Math.floor(growTime / 2))) return 2;
+    return 1;
+  }
+
+  function wateredRecently(plot) {
+    return plot.wateredAt && Date.now() - plot.wateredAt < 1000 * 60 * 12;
+  }
+
+  function render() {
+    grid.innerHTML = '';
+    let ripeCount = 0;
+    const day = Math.max(1, Math.floor((Date.now() - state.createdAt) / (1000 * 60 * 5)) + 1);
+    dayLabel.textContent = `Garden day: ${day}`;
+
+    state.plots.forEach((plot, idx) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'garden-plot';
+      tile.dataset.index = String(idx);
+      const currentStage = stage(plot);
+      if (currentStage === 3) ripeCount += 1;
+      tile.classList.toggle('is-watered', wateredRecently(plot));
+      tile.classList.toggle('is-ripe', currentStage === 3);
+
+      let art = '<span class="garden-soil"></span><span class="garden-label">Empty plot</span>';
+      if (plot.seed) {
+        const icon = currentStage === 3 ? seeds[plot.seed].ripe : (currentStage === 2 ? '🌿' : seeds[plot.seed].icon);
+        const subtitle = currentStage === 3 ? 'Ready!' : (currentStage === 2 ? 'Growing' : 'Just planted');
+        art = `<span class="garden-crop stage-${currentStage}">${icon}</span><span class="garden-label">${subtitle}</span>`;
+      }
+      tile.innerHTML = art;
+      tile.addEventListener('click', () => interact(idx));
+      grid.appendChild(tile);
+    });
+
+    harvestLabel.textContent = `Ready to harvest: ${ripeCount}`;
+    save();
+  }
+
+  function interact(idx) {
+    const plot = state.plots[idx];
+    const currentStage = stage(plot);
+    if (!plot.seed) {
+      plot.seed = selected;
+      plot.plantedAt = Date.now();
+      plot.wateredAt = Date.now();
+      message.textContent = `${capitalize(selected)} planted in plot ${idx + 1}.`;
+    } else if (currentStage === 3) {
+      state.totalHarvests += 1;
+      message.textContent = `You harvested a ${plot.seed} from plot ${idx + 1}. Total harvests: ${state.totalHarvests}.`;
+      state.plots[idx] = createEmptyPlot();
+    } else {
+      plot.wateredAt = Date.now();
+      message.textContent = `You watered plot ${idx + 1}. Come back later and it will keep growing.`;
+    }
+    render();
+  }
+
+  function capitalize(v) { return v.charAt(0).toUpperCase() + v.slice(1); }
+
+  waterAllBtn.addEventListener('click', () => {
+    state.plots.forEach((plot) => { if (plot.seed) plot.wateredAt = Date.now(); });
+    message.textContent = 'Every planted plot got watered.';
+    render();
+  });
+
+  harvestBtn.addEventListener('click', () => {
+    let harvested = 0;
+    state.plots = state.plots.map((plot) => {
+      if (plot.seed && stage(plot) === 3) {
+        harvested += 1;
+        return createEmptyPlot();
+      }
+      return plot;
+    });
+    state.totalHarvests += harvested;
+    message.textContent = harvested ? `You harvested ${harvested} ripe crops.` : 'Nothing is ripe yet, so the garden keeps waiting.';
+    render();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state = { createdAt: Date.now(), plots: Array.from({ length: 12 }, createEmptyPlot), totalHarvests: 0 };
+    message.textContent = 'The whole garden was reset into fresh soil.';
+    render();
+  });
+
+  seedBtns.forEach((btn) => btn.addEventListener('click', () => {
+    seedBtns.forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    selected = btn.dataset.seed || 'turnip';
+    message.textContent = `${capitalize(selected)} selected. Pick a plot.`;
+  }));
+
+  render();
+  window.addEventListener('focus', render);
+  setInterval(render, 30000);
+})();
+</script>
+</body></html>

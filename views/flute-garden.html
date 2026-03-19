@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance - Love Flute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/styles.css?v=13" />
+</head>
+<body>
+  <div class="petals"></div>
+  <div class="sparkles"></div>
+
+  <header class="topbar">
+    <div class="site-shell">
+      <div class="topbar-inner glass">
+        <a class="brand" href="/resonance">R E S O N A N C E</a>
+        <nav class="navlinks">
+          <a class="pill" href="/">Landing</a>
+          <a class="pill" href="/resonance">Home</a>
+          <a class="pill" href="/timeline">Timeline</a>
+          <a class="pill" href="/dreamworld">Dreamworld</a>
+          <a class="pill" href="/pet-cafe">Bunny & Cat</a>
+          <a class="pill" href="/garden">Garden</a>
+          <a class="pill" href="/flute-garden">Flute</a>
+          <a class="pill" href="/time-capsule">Time Capsule</a>
+          <a class="pill" href="/future">Future</a>
+          <a class="pill" href="/memory-game">Memory Game</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="section reveal visible">
+      <div class="kicker">virtual flute</div>
+      <h1 class="section-title">Play a note, get a love haiku.</h1>
+      <p class="section-copy">This is a pure haiku flute: each note key writes a tiny poem for us instantly.</p>
+    </section>
+
+    <section class="section reveal visible">
+      <div class="glass flute-shell">
+        <article class="flute-panel glass">
+          <div class="kicker">note keys</div>
+          <h2 class="small-title">Pick any note</h2>
+          <div class="flute-note-row">
+            <button class="flute-note" data-note="C" type="button">C</button>
+            <button class="flute-note" data-note="D" type="button">D</button>
+            <button class="flute-note" data-note="E" type="button">E</button>
+            <button class="flute-note" data-note="F" type="button">F</button>
+            <button class="flute-note" data-note="G" type="button">G</button>
+            <button class="flute-note" data-note="A" type="button">A</button>
+            <button class="flute-note" data-note="B" type="button">B</button>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" id="randomHaikuBtn" type="button">Surprise me</button>
+            <button class="btn btn-secondary" id="clearHaikuBtn" type="button">Clear</button>
+          </div>
+          <div class="stat-pill" id="fluteNowPlaying">Waiting for your first note.</div>
+        </article>
+
+        <article class="flute-stage glass">
+          <div class="flute-visual">
+            <div class="flute-body"></div>
+            <div class="flute-hole hole-1"></div><div class="flute-hole hole-2"></div><div class="flute-hole hole-3"></div><div class="flute-hole hole-4"></div><div class="flute-hole hole-5"></div><div class="flute-hole hole-6"></div>
+            <div class="music-orb orb-1"></div><div class="music-orb orb-2"></div><div class="music-orb orb-3"></div>
+          </div>
+          <article class="quote-card flute-haiku-card" id="haikuOutput">When you play the first note, a love haiku will appear here.</article>
+          <div class="flute-history" id="haikuHistory"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/public/js/app.js?v=13"></script>
+  <script>
+  (() => {
+    const notes = Array.from(document.querySelectorAll('.flute-note'));
+    const output = document.getElementById('haikuOutput');
+    const status = document.getElementById('fluteNowPlaying');
+    const historyBox = document.getElementById('haikuHistory');
+    const randomBtn = document.getElementById('randomHaikuBtn');
+    const clearBtn = document.getElementById('clearHaikuBtn');
+
+    const templates = {
+      C: [
+        ['City lights turn gold', 'you smile and the whole world slows', 'I stay right with you'],
+        ['Clouds move quietly', 'your laugh lands soft in my chest', 'and makes room feel warm']
+      ],
+      D: [
+        ['Dusk on your sweater', 'a gentle pink around us', 'time forgets to run'],
+        ['Dinner dates and stars', 'your eyes outshine every street', 'I still choose your hand']
+      ],
+      E: [
+        ['Evening breathes softly', 'we are two lines in one song', 'always coming home'],
+        ['Each small glance from you', 'feels like a secret sunrise', 'inside ordinary']
+      ],
+      F: [
+        ['Flowers may wither', 'but your kindness keeps blooming', 'inside all my days'],
+        ['Future feels less far', 'when your voice says my name once', 'and I hear forever']
+      ],
+      G: [
+        ['Golden little day', 'we turn errands into myths', 'with just one shared smile'],
+        ['Garden wind drifting', 'you and me and easy light', 'this is all I need']
+      ],
+      A: [
+        ['Afternoon with you', 'beats every grand universe', 'in the softest way'],
+        ['Aisles and tiny jokes', 'become favorite memories', 'because you are there']
+      ],
+      B: [
+        ['Beneath quiet skies', 'my heart still runs toward your laugh', 'like it knows the path'],
+        ['Blue hour, warm hands, home', 'that is the map I follow', 'every single day']
+      ]
+    };
+
+    const history = [];
+
+    function renderHistory() {
+      if (!history.length) {
+        historyBox.innerHTML = '<div class="haiku-chip">No haikus yet.</div>';
+        return;
+      }
+      historyBox.innerHTML = history.slice(0, 6).map((item) => {
+        return `<div class="haiku-chip"><strong>${item.note}</strong><span>${item.text.replace(/\n/g, ' · ')}</span></div>`;
+      }).join('');
+    }
+
+    function buildHaiku(note) {
+      const choices = templates[note] || templates.C;
+      const picked = choices[Math.floor(Math.random() * choices.length)];
+      return picked.join('\n');
+    }
+
+    function play(note) {
+      const haiku = buildHaiku(note);
+      output.textContent = haiku;
+      status.textContent = `Now playing: ${note}`;
+      history.unshift({ note, text: haiku });
+      if (history.length > 12) history.length = 12;
+      renderHistory();
+      document.body.classList.remove('flute-pulse');
+      void document.body.offsetWidth;
+      document.body.classList.add('flute-pulse');
+    }
+
+    notes.forEach((btn) => {
+      btn.addEventListener('click', () => play(btn.dataset.note));
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const randomNote = notes[Math.floor(Math.random() * notes.length)].dataset.note;
+      play(randomNote);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      output.textContent = 'When you play the first note, a love haiku will appear here.';
+      status.textContent = 'Waiting for your first note.';
+      history.length = 0;
+      renderHistory();
+    });
+
+    renderHistory();
+  })();
+  </script>
+</body>
+</html>
